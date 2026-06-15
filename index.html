@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vers une réconciliation territoriale à Abidjan</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d0b08;--bg2:#151209;--terra:#c4622d;--terra2:#e07848;--terra3:#f0a070;
+  --paper:#f4ede0;--paper2:#e8dcc8;--ink:#1a1410;--muted:#6a5e52;
+  --border:rgba(196,98,45,.2);--border2:rgba(196,98,45,.5);
+  --serif:'Cormorant Garamond',Georgia,serif;--mono:'DM Mono',monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--serif);background:var(--bg);color:var(--paper);min-height:100vh;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E");pointer-events:none;z-index:9000;opacity:.7}
+
+/* PROGRESS */
+#pbar{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--terra),var(--terra3));transition:width .6s cubic-bezier(.4,0,.2,1);z-index:9999;width:0;box-shadow:0 0 12px rgba(196,98,45,.6)}
+#pcount{position:fixed;top:16px;right:20px;font-family:var(--mono);font-size:10px;color:rgba(244,237,224,.3);letter-spacing:.14em;z-index:9999;display:none}
+
+/* COVER */
+#cover{min-height:100vh;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.cv-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 70% 30%,rgba(196,98,45,.12) 0%,transparent 65%),radial-gradient(ellipse 50% 80% at 20% 80%,rgba(196,98,45,.07) 0%,transparent 60%),linear-gradient(160deg,#1a0f06 0%,#0d0b08 50%,#060504 100%)}
+.cv-lines{position:absolute;top:0;right:0;width:40%;height:100%;pointer-events:none}
+.cv-lines svg{width:100%;height:100%;opacity:.07}
+.cv-grain{position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,.03) 2px,rgba(0,0,0,.03) 4px)}
+.cv-top{position:relative;z-index:2;padding:2.5rem 3rem;display:flex;justify-content:space-between;align-items:flex-start}
+.cv-badge{font-family:var(--mono);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:rgba(196,98,45,.7);border:1px solid rgba(196,98,45,.25);padding:5px 12px}
+.cv-badge-r{font-family:var(--mono);font-size:9px;color:rgba(244,237,224,.2);letter-spacing:.12em}
+.cv-mid{flex:1;position:relative;z-index:2;display:flex;align-items:center;padding:0 3rem}
+.cv-vrule{width:1px;height:120px;background:linear-gradient(to bottom,transparent,var(--terra),transparent);margin-right:2.5rem;flex-shrink:0}
+.cv-vert{font-family:var(--mono);font-size:10px;color:rgba(196,98,45,.4);letter-spacing:.2em;writing-mode:vertical-rl;transform:rotate(180deg)}
+.cv-bottom{position:relative;z-index:2;padding:0 3rem 4rem}
+.cv-eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--terra2);margin-bottom:1.2rem;display:flex;align-items:center;gap:14px}
+.cv-eyebrow::before{content:'';width:28px;height:1px;background:var(--terra)}
+.cv-title{font-size:clamp(2.6rem,6vw,5.2rem);font-weight:300;line-height:1;letter-spacing:-.02em;margin-bottom:.3rem}
+.cv-title em{font-style:italic;color:var(--terra2);display:block}
+.cv-sub{font-size:1.05rem;font-weight:300;color:rgba(244,237,224,.45);line-height:1.65;max-width:420px;margin:1.5rem 0 2rem}
+.cv-meta{display:flex;gap:2.5rem;margin-bottom:3rem}
+.cv-mi{display:flex;flex-direction:column;gap:4px}
+.cv-mv{font-size:1.4rem;font-weight:400;color:var(--paper);line-height:1}
+.cv-ml{font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:rgba(244,237,224,.3);text-transform:uppercase}
+.cv-cta{display:inline-flex;align-items:center;gap:0;cursor:pointer;border:none;background:none;font-family:var(--serif);font-size:1.1rem;color:var(--paper);padding:0;transition:all .3s}
+.cv-ct{padding:13px 28px;background:var(--terra);transition:background .3s;position:relative;overflow:hidden;z-index:1}
+.cv-ct::before{content:'';position:absolute;inset:0;background:var(--terra2);transform:scaleX(0);transform-origin:left;transition:transform .35s ease;z-index:-1}
+.cv-cta:hover .cv-ct::before{transform:scaleX(1)}
+.cv-ca{width:52px;height:46px;border:1px solid var(--terra);display:flex;align-items:center;justify-content:center;transition:all .3s}
+.cv-cta:hover .cv-ca{background:var(--terra);transform:translateX(4px)}
+
+/* FORM */
+#fw{display:none;max-width:720px;margin:0 auto;padding:5rem 2rem 8rem}
+.fsec{display:none}
+.fsec.active{display:block;animation:secIn .5s cubic-bezier(.4,0,.2,1)}
+@keyframes secIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+.sh{margin-bottom:3rem;padding-bottom:1.5rem;border-bottom:1px solid rgba(196,98,45,.2);position:relative}
+.sh::after{content:'';position:absolute;bottom:-1px;left:0;width:60px;height:1px;background:var(--terra)}
+.sh-num{font-family:var(--mono);font-size:10px;color:var(--terra);letter-spacing:.2em;text-transform:uppercase;margin-bottom:.6rem;display:flex;align-items:center;gap:10px}
+.sh-num::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(196,98,45,.3),transparent)}
+.sh-title{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:300;line-height:1.1;letter-spacing:-.01em}
+.sh-title em{font-style:italic;color:var(--terra2)}
+
+/* Image slot */
+.img-slot{width:100%;height:180px;border:1px solid rgba(196,98,45,.15);margin-bottom:3rem;position:relative;overflow:hidden;cursor:pointer;transition:border-color .3s;background:rgba(196,98,45,.04)}
+.img-slot:hover{border-color:rgba(196,98,45,.4)}
+.img-slot input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.img-slot-inner{position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.isi-icon{opacity:.25;transition:opacity .3s}
+.img-slot:hover .isi-icon{opacity:.5}
+.isi-lbl{font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:rgba(244,237,224,.3);text-align:center;padding:0 2rem}
+.img-slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:sepia(20%) contrast(1.1) brightness(.8)}
+.img-ov{position:absolute;inset:0;background:linear-gradient(to right,rgba(13,11,8,.7),transparent);pointer-events:none}
+
+/* Question */
+.qb{margin-bottom:2.5rem;opacity:0;transform:translateY(12px);animation:qin .45s ease forwards}
+@keyframes qin{to{opacity:1;transform:none}}
+.qb:nth-child(1){animation-delay:.05s}.qb:nth-child(2){animation-delay:.1s}
+.qb:nth-child(3){animation-delay:.15s}.qb:nth-child(4){animation-delay:.2s}
+.qb:nth-child(5){animation-delay:.25s}.qb:nth-child(6){animation-delay:.3s}
+.q-tag{font-family:var(--mono);font-size:9px;color:var(--terra);letter-spacing:.16em;text-transform:uppercase;margin-bottom:.5rem;display:block}
+.q-text{font-size:1.15rem;font-weight:400;line-height:1.5;color:var(--paper);margin-bottom:.8rem}
+.q-note{font-size:.82rem;color:rgba(244,237,224,.4);font-style:italic;margin-bottom:.8rem;margin-top:-.4rem}
+.q-multi{font-family:var(--mono);font-size:9px;color:rgba(244,237,224,.3);letter-spacing:.1em;margin-bottom:1rem}
+.qdiv{height:1px;background:linear-gradient(90deg,rgba(196,98,45,.15),transparent);margin:2.2rem 0}
+
+/* Checkbox */
+.cbs{display:flex;flex-direction:column;gap:6px}
+.cb-item{display:flex;align-items:flex-start;gap:14px;padding:11px 16px;border:1px solid rgba(244,237,224,.06);background:rgba(244,237,224,.02);cursor:pointer;transition:all .2s;position:relative;overflow:hidden;text-align:left;width:100%;font-family:var(--serif)}
+.cb-item::before{content:'';position:absolute;left:0;top:0;bottom:0;width:0;background:var(--terra);transition:width .25s ease}
+.cb-item:hover{border-color:rgba(196,98,45,.3);background:rgba(196,98,45,.04)}
+.cb-item.sel{border-color:rgba(196,98,45,.5);background:rgba(196,98,45,.08)}
+.cb-item.sel::before{width:2px}
+.cb-box{width:16px;height:16px;flex-shrink:0;border:1px solid rgba(244,237,224,.2);display:flex;align-items:center;justify-content:center;transition:all .2s;margin-top:1px;position:relative;z-index:1}
+.cb-item.sel .cb-box{background:var(--terra);border-color:var(--terra);box-shadow:0 0 10px rgba(196,98,45,.4)}
+.cb-box svg{opacity:0;transition:opacity .15s}
+.cb-item.sel .cb-box svg{opacity:1}
+.cb-lbl{font-size:.96rem;line-height:1.45;color:rgba(244,237,224,.8);position:relative;z-index:1;transition:color .2s}
+.cb-item.sel .cb-lbl,.cb-item:hover .cb-lbl{color:var(--paper)}
+
+/* Oui/Non */
+.yn{display:flex;gap:10px}
+.yn-btn{flex:1;padding:13px;border:1px solid rgba(244,237,224,.1);background:transparent;color:rgba(244,237,224,.5);font-family:var(--serif);font-size:1rem;cursor:pointer;transition:all .2s;text-align:center;position:relative;overflow:hidden}
+.yn-btn:hover{border-color:rgba(196,98,45,.4);color:var(--paper)}
+.yn-btn.sel{border-color:var(--terra);color:var(--paper);background:rgba(196,98,45,.12)}
+.yn-btn span{position:relative;z-index:1}
+
+/* Conditional */
+.cond{margin-top:10px;padding:16px 18px;border-left:2px solid var(--terra);background:rgba(196,98,45,.05);display:none;animation:fadein .3s ease}
+.cond.show{display:block}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.cond-lbl{font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--terra);margin-bottom:10px}
+
+/* Text input */
+.tinput{width:100%;padding:11px 16px;border:1px solid rgba(244,237,224,.1);background:rgba(244,237,224,.04);color:var(--paper);font-family:var(--serif);font-size:.95rem;resize:none;line-height:1.6;transition:border-color .2s}
+.tinput:focus{outline:none;border-color:rgba(196,98,45,.5)}
+.tinput::placeholder{color:rgba(244,237,224,.2);font-style:italic}
+
+/* Select */
+.sel-wrap{position:relative}
+.sel-wrap select{width:100%;padding:12px 40px 12px 16px;border:1px solid rgba(244,237,224,.1);background:rgba(244,237,224,.04);color:var(--paper);font-family:var(--serif);font-size:.95rem;appearance:none;cursor:pointer;transition:border-color .2s}
+.sel-wrap select:focus{outline:none;border-color:rgba(196,98,45,.5)}
+.sel-wrap select option{background:#1a1410}
+.sel-wrap::after{content:'';position:absolute;right:16px;top:50%;transform:translateY(-50%);border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid rgba(244,237,224,.3);pointer-events:none}
+
+/* Nav */
+.nav-row{display:flex;align-items:center;justify-content:space-between;margin-top:3.5rem;padding-top:2rem;border-top:1px solid rgba(196,98,45,.15)}
+.btn-nav{display:inline-flex;align-items:center;gap:10px;padding:12px 24px;border:1px solid rgba(244,237,224,.15);background:transparent;color:rgba(244,237,224,.5);font-family:var(--mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;cursor:pointer;transition:all .25s}
+.btn-nav:hover{border-color:rgba(244,237,224,.4);color:var(--paper)}
+.btn-nav.primary{background:var(--terra);border-color:var(--terra);color:var(--paper);box-shadow:0 0 20px rgba(196,98,45,.3)}
+.btn-nav.primary:hover{background:var(--terra2);border-color:var(--terra2);box-shadow:0 0 28px rgba(196,98,45,.5)}
+.btn-nav.ghost{border-color:transparent}
+.btn-nav.ghost:hover{border-color:transparent;background:transparent}
+.step-info{text-align:center}
+.step-txt{font-family:var(--mono);font-size:10px;color:rgba(244,237,224,.25);letter-spacing:.1em}
+.dots{display:flex;gap:7px;justify-content:center;margin-top:6px}
+.dot{width:4px;height:4px;border-radius:50%;background:rgba(244,237,224,.15);transition:all .3s}
+.dot.done{background:rgba(196,98,45,.5)}
+.dot.active{background:var(--terra);width:16px;border-radius:2px}
+
+/* END SCREENS */
+.end-screen{display:none;min-height:80vh;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4rem 2rem}
+.end-screen.show{display:flex;animation:secIn .6s ease}
+.end-ring{width:72px;height:72px;border:1px solid var(--terra);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 2.5rem;color:var(--terra);animation:pulse 2s ease infinite}
+.end-ring.neutral{border-color:rgba(244,237,224,.2);color:rgba(244,237,224,.3);animation:none}
+@keyframes pulse{0%,100%{box-shadow:0 0 30px rgba(196,98,45,.2)}50%{box-shadow:0 0 50px rgba(196,98,45,.4)}}
+.end-title{font-size:2.8rem;font-weight:300;line-height:1.1;margin-bottom:1rem}
+.end-title em{font-style:italic;color:var(--terra2);display:block}
+.end-sub{font-size:1rem;color:rgba(244,237,224,.4);line-height:1.8;max-width:400px;font-style:italic}
+.end-sig{margin-top:2.5rem;font-family:var(--mono);font-size:9px;letter-spacing:.18em;color:rgba(196,98,45,.5);text-transform:uppercase}
+
+/* ADMIN */
+#admin-btn{position:fixed;bottom:20px;right:20px;z-index:9998;background:rgba(13,11,8,.9);border:1px solid rgba(196,98,45,.3);color:rgba(244,237,224,.4);font-family:var(--mono);font-size:9px;letter-spacing:.12em;padding:8px 14px;cursor:pointer;transition:all .2s;display:none}
+#admin-btn:hover{border-color:var(--terra);color:var(--paper)}
+#admin-panel{display:none;position:fixed;inset:0;z-index:99999;background:rgba(13,11,8,.97);overflow-y:auto;padding:3rem 2rem}
+.adm-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:2rem;padding-bottom:1rem;border-bottom:1px solid rgba(196,98,45,.2)}
+.adm-title{font-family:var(--mono);font-size:12px;letter-spacing:.2em;color:var(--terra);text-transform:uppercase}
+.adm-close{background:none;border:1px solid rgba(244,237,224,.2);color:rgba(244,237,224,.5);font-family:var(--mono);font-size:10px;padding:6px 14px;cursor:pointer;letter-spacing:.1em;transition:all .2s}
+.adm-close:hover{border-color:var(--terra);color:var(--paper)}
+.adm-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem;margin-bottom:2rem}
+.adm-stat{border:1px solid rgba(196,98,45,.2);padding:1.2rem;text-align:center}
+.adm-sv{font-size:2rem;font-weight:300;color:var(--paper);line-height:1}
+.adm-sl{font-family:var(--mono);font-size:9px;color:rgba(244,237,224,.3);letter-spacing:.12em;text-transform:uppercase;margin-top:4px}
+.adm-actions{display:flex;gap:10px;margin-bottom:2rem;flex-wrap:wrap}
+.adm-btn{font-family:var(--mono);font-size:10px;letter-spacing:.12em;padding:10px 20px;border:1px solid rgba(196,98,45,.4);background:transparent;color:var(--terra);cursor:pointer;transition:all .2s;text-transform:uppercase}
+.adm-btn:hover{background:var(--terra);color:var(--paper)}
+.adm-btn.danger{border-color:rgba(255,80,80,.3);color:rgba(255,120,120,.6)}
+.adm-btn.danger:hover{background:rgba(200,50,50,.8);color:var(--paper);border-color:transparent}
+.adm-table{width:100%;border-collapse:collapse;font-size:.82rem}
+.adm-table th{font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:var(--terra);text-align:left;padding:8px 12px;border-bottom:1px solid rgba(196,98,45,.2);text-transform:uppercase;white-space:nowrap}
+.adm-table td{padding:8px 12px;border-bottom:1px solid rgba(244,237,224,.04);color:rgba(244,237,224,.7);vertical-align:top;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.adm-table tr:hover td{background:rgba(196,98,45,.04)}
+.adm-empty{text-align:center;padding:3rem;font-family:var(--mono);font-size:10px;color:rgba(244,237,224,.2);letter-spacing:.1em}
+
+@media(max-width:640px){
+  .cv-top,.cv-bottom,.cv-mid{padding-left:1.5rem;padding-right:1.5rem}
+  .cv-title{font-size:2.6rem}
+  .cv-meta{gap:1.5rem}
+  #fw{padding:3rem 1.25rem 5rem}
+  .cv-badge-r{display:none}
+  .adm-stats{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+
+<div id="pbar"></div>
+<div id="pcount"></div>
+
+<!-- ══ COVER ══ -->
+<div id="cover">
+  <div class="cv-bg"></div>
+  <div class="cv-lines">
+    <svg viewBox="0 0 400 800" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+      <line x1="380" y1="0" x2="20" y2="800" stroke="#c4622d" stroke-width=".5"/>
+      <line x1="340" y1="0" x2="60" y2="800" stroke="#c4622d" stroke-width=".3"/>
+      <line x1="400" y1="200" x2="0" y2="400" stroke="#c4622d" stroke-width=".3"/>
+      <circle cx="350" cy="200" r="120" stroke="#c4622d" stroke-width=".4" fill="none"/>
+      <circle cx="350" cy="200" r="80" stroke="#c4622d" stroke-width=".2" fill="none"/>
+    </svg>
+  </div>
+  <div class="cv-grain"></div>
+  <div class="cv-top">
+    <span class="cv-badge">Recherche architecturale · Version d'essai</span>
+    <span class="cv-badge-r">Mémoire de Master en Architecture</span>
+  </div>
+  <div class="cv-mid">
+    <div class="cv-vrule"></div>
+    <div class="cv-vert">MÉMOIRE & ARCHITECTURE</div>
+  </div>
+  <div class="cv-bottom">
+    <p class="cv-eyebrow">Abidjan et ses villages</p>
+    <h1 class="cv-title">Vers une<br><em>réconciliation</em><br>territoriale</h1>
+    <p class="cv-sub">Une enquête sur les villages Tchaman (Ébrié) dans le tissu urbain d'Abidjan — votre regard compte.</p>
+    <div class="cv-meta">
+      <div class="cv-mi"><span class="cv-mv">5</span><span class="cv-ml">Sections</span></div>
+      <div class="cv-mi"><span class="cv-mv">10</span><span class="cv-ml">Questions</span></div>
+      <div class="cv-mi"><span class="cv-mv">~5'</span><span class="cv-ml">Minutes</span></div>
+    </div>
+    <button class="cv-cta" onclick="start()">
+      <span class="cv-ct">Commencer l'enquête</span>
+      <span class="cv-ca">
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><path d="M1 6h14M9 1l6 5-6 5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+    </button>
+  </div>
+</div>
+
+<!-- ══ FORM ══ -->
+<div id="fw">
+
+  <!-- S1 -->
+  <div class="fsec active" id="s0">
+    <div class="sh"><p class="sh-num">01 / 05</p><h2 class="sh-title">Parlez-nous <em>de vous</em></h2></div>
+    <div class="img-slot" id="img0"><input type="file" accept="image/*" onchange="loadImg(0,this)"><div class="img-slot-inner" id="si0"><svg class="isi-icon" width="32" height="32" viewBox="0 0 32 32" fill="none"><rect x="2" y="6" width="28" height="20" rx="2" stroke="currentColor" stroke-width="1"/><circle cx="11" cy="13" r="2.5" stroke="currentColor" stroke-width="1"/><path d="M2 22l7-6 5 4 6-7.5 8 9.5" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="isi-lbl">Cliquez pour ajouter une image — Abidjan, ambiance de ville</span></div></div>
+
+    <div class="qb">
+      <span class="q-tag">Q 01</span>
+      <p class="q-text">Quelle est votre tranche d'âge ?</p>
+      <div class="cbs" id="q1">
+        <button class="cb-item" onclick="radio('q1',this)"><span class="cb-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5l2.5 2.5 5-5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="cb-lbl">Moins de 18 ans</span></button>
+        <button class="cb-item" onclick="radio('q1',this)"><span class="cb-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5l2.5 2.5 5-5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="cb-lbl">18–25 ans</span></button>
+        <button class="cb-item" onclick="radio('q1',this)"><span class="cb-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5l2.5 2.5 5-5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="cb-lbl">26–35 ans</span></button>
+        <button class="cb-item" onclick="radio('q1',this)"><span class="cb-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5l2.5 2.5 5-5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="cb-lbl">36–50 ans</span></button>
+        <button class="cb-item" onclick="radio('q1',this)"><span class="cb-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5l2.5 2.5 5-5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="cb-lbl">51–65 ans</span></button>
+        <button class="cb-item" onclick="radio('q1',this)"><span class="cb-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5l2.5 2.5 5-5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="cb-lbl">Plus de 65 ans</span></button>
+      </div>
+    </div>
+    <div class="qdiv"></div>
+    <div class="qb">
+      <span class="q-tag">Q 02 — optionnel</span>
+      <p class="q-text">Dans quelle commune résidez-vous ?</p>
+      <div class="sel-wrap"><select id="q2"><option value="">Choisir…</option><option>Abobo</option><option>Adjamé</option><option>Attécoubé</option><option>Bingerville</option><option>Cocody</option><option>Koumassi</option><option>Marcory</option><option>Plateau</option><option>Port-Bouët</option><option>Treichville</option><option>Yopougon</option><option>Autre</option></select></div>
+    </div>
+    <div class="qdiv"></div>
+    <div class="qb">
+      <span class="q-tag">Q 03</span>
+      <p class="q-text">Êtes-vous Abidjanais(e) ?</p>
+      <div class="yn" id="q3yn">
+        <button class="yn-btn" onclick="yn('q3yn',this);showEl('cq3')"><span>Oui</span></button>
+        <button class="yn-btn" onclick="yn('q3yn',this);showEl('cq3')"><span>Non</span></button>
+      </div>
+      <div class="cond" id="cq3">
+        <p class="cond-lbl">Précisez</p>
+        <div class="cbs" id="q3s">
+          <button class="cb-item" onclick="radio('q3s',this)"><span class="cb-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5l2.5 2.5 5-5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="cb-lbl">J'ai vécu toute ma vie à Abidjan</span></button>
+          <button class="cb-item" onclick="radio('q3s',this)"><span class="cb-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5l2.5 2.5 5-5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="cb-lbl">Je suis Abidjanais(e) d'adoption</span></button>
+          <button class="cb-item" onclick="radio('q3s',this)"><span class="cb-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5l2.5 2.5 5-5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="cb-lbl">Je ne vis pas à Abidjan</span></button>
+          <button class="cb-item" onclick="radio('q3s',this)"><span class="cb-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5l2.5 2.5 5-5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="cb-lbl">J'y vis depuis peu</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S2 -->
+  <div class="fsec" id="s1">
+    <div class="sh"><p class="sh-num">02 / 05</p><h2 class="sh-title">Votre perception <em>de la ville</em></h2></div>
+    <div class="img-slot" id="img1"><input type="file" accept="image/*" onchange="loadImg(1,this)"><div class="img-slot-inner" id="si1"><svg class="isi-icon" width="32" height="32" viewBox="0 0 32 32" fill="none"><rect x="2" y="6" width="28" height="20" rx="2" stroke="currentColor" stroke-width="1"/><circle cx="11" cy="13" r="2.5" stroke="currentColor" stroke-width="1"/><path d="M2 22l7-6 5 4 6-7.5 8 9.5" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="isi-lbl">Skyline ou ambiance urbaine d'Abidjan</span></div></div>
+    <div class="qb">
+      <span class="q-tag">Q 04</span>
+      <p class="q-text">La ville d'Abidjan…</p>
+      <p class="q-multi">PLUSIEURS RÉPONSES POSSIBLES</p>
+      <div class="cbs" id="q4">
+        <button class="cb-item" onclick="check('q4',this)"><span class="cb-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5l2.5 2.5 5-5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="cb-lbl">Me correspond culturellement</span></button>
+        <button class="cb-item" onclick="check('q4',this)"><span class="cb-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5l2.5 2.5 5-5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="cb-lbl">Me correspond humainement</span></button>
+        <button class="cb-item" onclick="check('q4',this)"><span class="cb-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5l2.5 2.5 5-5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="cb-lbl">Respecte son milieu naturel (lagune, végétation, bords d'eau)</span></button>
+        <button class="cb-item" onclick="check('q4',this)"><span class="cb-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5l2.5 2.5 5-5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="cb-lbl">Ne me correspond pas</span></button>
+        <button class="cb-item" onclick="check('q4',this)"><span class="cb-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5l2.5 2.5 5-5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="cb-lbl">Ne respecte pas son milieu naturel</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- S3 — Q5 GATE -->
+  <div class="fsec" id="s2">
+    <div class="sh"><p class="sh-num">03 / 05</p><h2 class="sh-title">Les villages <em>Tchaman (Ébrié)</em></h2></div>
+    <div class="img-slot" id="img2"><input type="file" accept="image/*" onchange="loadImg(2,this)"><div class="img-slot-inner" id="si2"><svg class="isi-icon" width="32" height="32" viewBox="0 0 32 32" fill="none"><rect x="2" y="6" width="28" height="20" rx="2" stroke="currentColor" stroke-width="1"/><circle cx="11" cy="13" r="2.5" stroke="currentColor" stroke-width="1"/><path d="M2 22l7-6 5 4 6-7.5 8 9.5" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="isi-lbl">Photo d'un village Tchaman (Ébrié)</span></div></div>
+
+    <div class="qb">
+      <span class="q-tag">Q 05</span>
+      <p class="q-text">Avez-vous connaissance des villages Tchaman (Ébrié) d'Abidjan ?</p>
+      <div class="yn" id="q5yn">
+        <button class="yn-btn" onclick="yn('q5yn',this);q5gate('oui')"><span>Oui</span></button>
+        <button class="yn-btn" onclick="yn('q5yn',this);q5gate('non')"><span>Non</span></button>
+      </div>
+    </div>
+
+    <!-- Q6–Q7 visibles seulement si Q5 = Oui -->
+    <div id="q5-suite" style="display:none">
+      <div class="qdiv"></div>
+      <div class="qb">
+        <span class="q-tag">Q 06</span>
+        <p class="q-text">En avez-vous déjà visité un ?</p>
+        <p class="q-note">Locodjro, Anono, M'Badon, Adjouffou, Blockhauss, Songon…</p>
+        <div class="yn" id="q6yn">
+          <button class="yn-btn" onclick="yn('q6yn',this);showEl('cq6')"><span>Oui</span></button>
+          <button class="yn-btn" onclick="yn('q6yn',this);hideEl('cq6')"><span>Non</span></button>
+        </div>
+        <div class="cond" id="cq6">
+          <p class="cond-lbl">Lequel / lesquels ?</p>
+          <input class="tinput" type="text" id="q6txt" placeholder="Nommez le(s) village(s) visité(s)…">
+        </div>
+      </div>
+      <div class="qdiv"></div>
+      <div class="qb">
+        <span class="q-tag">Q 07</span>
+        <p class="q-text">Que pensez-vous de ces villages ?</p>
+        <p class="q-multi">PLUSIEURS RÉPONSES POSSIBLES</p>
+        <div class="cbs" id="q7">
+          <button class="cb-item" onclick="check('q7',this)"><span class="cb-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5l2.5 2.5 5-5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="cb-lbl">Intéressants</span></button>
+          <button class="cb-item" onclick="check('q7',this)"><span class="cb-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5l2.5 2.5 5-5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="cb-lbl">Culturellement riches</span></button>
+          <button class="cb-item" onclick="check('q7',this)"><span class="cb-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5l2.5 2.5 5-5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="cb-lbl">Beaux paysagèrement</span></button>
+          <button class="cb-item" onclick="check('q7',this)"><span class="cb-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5l2.5 2.5 5-5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="cb-lbl">En ruine / abandonnés</span></button>
+          <button class="cb-item" onclick="check('q7',this)"><span class="cb-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5l2.5 2.5 5-5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="cb-lbl">Pas assez modernes</span></button>
+          <button class="cb-item" onclick="check('q7',this)"><span class="cb-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5l2.5 2.5 5-5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="cb-lbl">Pas confortables</span></button>
+          <button class="cb-item" onclick="check('q7',this);toggleEl('cq7a',this)"><span class="cb-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5l2.5 2.5 5-5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="cb-lbl">Autre</span></button>
+        </div>
+        <div class="cond" id="cq7a"><p class="cond-lbl">Précisez</p><input class="tinput" type="text" id="q7txt" placeholder="Votre réponse…"></div>
+        <div style="margin-top:1.2rem">
+          <div style="font-family:var(--mono);font-size:9px;color:var(--terra);letter-spacing:.12em;margin-bottom:.5rem">→ SI POSITIF — lequel vous attire le plus ?</div>
+          <input class="tinput" type="text" id="q7pos" placeholder="Répondez librement…">
+          <div style="font-family:var(--mono);font-size:9px;color:var(--terra);letter-spacing:.12em;margin:.8rem 0 .5rem">→ SI NÉGATIF — lequel vous dérange le plus ?</div>
+          <input class="tinput" type="text" id="q7neg" placeholder="Répondez librement…">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S4 -->
+  <div class="fsec" id="s3">
+    <div class="sh"><p class="sh-num">04 / 05</p><h2 class="sh-title">Préservation <em>& mémoire</em></h2></div>
+    <div class="img-slot" id="img3"><input type="file" accept="image/*" onchange="loadImg(3,this)"><div class="img-slot-inner" id="si3"><svg class="isi-icon" width="32" height="32" viewBox="0 0 32 32" fill="none"><rect x="2" y="6" width="28" height="20" rx="2" stroke="currentColor" stroke-width="1"/><circle cx="11" cy="13" r="2.5" stroke="currentColor" stroke-width="1"/><path d="M2 22l7-6 5 4 6-7.5 8 9.5" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="isi-lbl">Contraste urbanisation / héritage à Abidjan</span></div></div>
+    <div class="qb">
+      <span class="q-tag">Q 08</span>
+      <p class="q-text">Pensez-vous que ces villages doivent être préservés ?</p>
+      <div class="yn" id="q8yn">
+        <button class="yn-btn" onclick="yn('q8yn',this);showEl('cq8o');hideEl('cq8n')"><span>Oui</span></button>
+        <button class="yn-btn" onclick="yn('q8yn',this);showEl('cq8n');hideEl('cq8o')"><span>Non</span></button>
+      </div>
+      <div class="cond" id="cq8o">
+        <p class="cond-lbl">Pourquoi ? (plusieurs réponses possibles)</p>
+        <div class="cbs" id="q8o">
+          <button class="cb-item" onclick="check('q8o',this)"><span class="cb-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5l2.5 2.5 5-5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="cb-lbl">Ils portent une mémoire collective irremplaçable</span></button>
+          <button class="cb-item" onclick="check('q8o',this)"><span class="cb-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5l2.5 2.5 5-5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="cb-lbl">Ils représentent l'identité originelle d'Abidjan</span></button>
+          <button class="cb-item" onclick="check('q8o',this)"><span class="cb-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5l2.5 2.5 5-5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="cb-lbl">Ils offrent un cadre de vie alternatif précieux</span></button>
+          <button class="cb-item" onclick="check('q8o',this)"><span class="cb-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5l2.5 2.5 5-5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="cb-lbl">Ils sont une ressource culturelle et touristique</span></button>
+          <button class="cb-item" onclick="check('q8o',this)"><span class="cb-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5l2.5 2.5 5-5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="cb-lbl">Autre raison</span></button>
+        </div>
+      </div>
+      <div class="cond" id="cq8n">
+        <p class="cond-lbl">Pourquoi ? (plusieurs réponses possibles)</p>
+        <div class="cbs" id="q8n">
+          <button class="cb-item" onclick="check('q8n',this)"><span class="cb-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5l2.5 2.5 5-5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="cb-lbl">Le développement urbain doit primer</span></button>
+          <button class="cb-item" onclick="check('q8n',this)"><span class="cb-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5l2.5 2.5 5-5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="cb-lbl">Ils ne sont pas adaptés à la vie moderne</span></button>
+          <button class="cb-item" onclick="check('q8n',this)"><span class="cb-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5l2.5 2.5 5-5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="cb-lbl">Ils freinent l'expansion de la ville</span></button>
+          <button class="cb-item" onclick="check('q8n',this)"><span class="cb-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5l2.5 2.5 5-5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="cb-lbl">Autre raison</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S5 -->
+  <div class="fsec" id="s4">
+    <div class="sh"><p class="sh-num">05 / 05</p><h2 class="sh-title"><em>Vision</em> & avenir</h2></div>
+    <div class="img-slot" id="img4"><input type="file" accept="image/*" onchange="loadImg(4,this)"><div class="img-slot-inner" id="si4"><svg class="isi-icon" width="32" height="32" viewBox="0 0 32 32" fill="none"><rect x="2" y="6" width="28" height="20" rx="2" stroke="currentColor" stroke-width="1"/><circle cx="11" cy="13" r="2.5" stroke="currentColor" stroke-width="1"/><path d="M2 22l7-6 5 4 6-7.5 8 9.5" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="isi-lbl">Abidjan prospective — ville et mémoire</span></div></div>
+    <div class="qb">
+      <span class="q-tag">Q 09</span>
+      <p class="q-text">Selon vous, Abidjan devrait…</p>
+      <p class="q-multi">PLUSIEURS RÉPONSES POSSIBLES</p>
+      <div class="cbs" id="q9">
+        <button class="cb-item" onclick="check('q9',this)"><span class="cb-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5l2.5 2.5 5-5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="cb-lbl">Préserver ses villages tels quels</span></button>
+        <button class="cb-item" onclick="check('q9',this)"><span class="cb-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5l2.5 2.5 5-5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="cb-lbl">Les intégrer dans la ville moderne</span></button>
+        <button class="cb-item" onclick="check('q9',this)"><span class="cb-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5l2.5 2.5 5-5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="cb-lbl">Les valoriser comme patrimoine</span></button>
+        <button class="cb-item" onclick="check('q9',this)"><span class="cb-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5l2.5 2.5 5-5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="cb-lbl">Les rénover et moderniser</span></button>
+        <button class="cb-item" onclick="check('q9',this)"><span class="cb-box"><svg width="9" height="7" viewBox="0 0 9 7" fill="none"><path d="M1 3.5l2.5 2.5 5-5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="cb-lbl">Laisser évoluer naturellement</span></button>
+      </div>
+    </div>
+    <div class="qdiv"></div>
+    <div class="qb">
+      <span class="q-tag">Q 10 — facultatif</span>
+      <p class="q-text">Un mot, une image, un souvenir sur ces villages ?</p>
+      <textarea class="tinput" rows="5" id="q10txt" placeholder="Répondez librement — votre témoignage compte."></textarea>
+    </div>
+  </div>
+
+  <div class="nav-row" id="navRow">
+    <button class="btn-nav ghost" id="bPrev" onclick="nav(-1)" style="visibility:hidden">
+      <svg width="14" height="10" viewBox="0 0 14 10" fill="none"><path d="M13 5H1M5 1L1 5l4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Précédent
+    </button>
+    <div class="step-info"><div class="step-txt" id="stxt">1 / 5</div><div class="dots" id="dots"></div></div>
+    <button class="btn-nav primary" id="bNext" onclick="nav(1)">
+      Suivant
+      <svg width="14" height="10" viewBox="0 0 14 10" fill="none"><path d="M1 5h12M9 1l4 4-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+</div>
+
+<!-- ══ ÉCRAN FIN HORS-CIBLE (Q5=Non) ══ -->
+<div class="end-screen" id="endEarly">
+  <div class="end-ring neutral">
+    <svg width="26" height="26" viewBox="0 0 26 26" fill="none"><path d="M13 5v8M13 17v2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+  </div>
+  <h2 class="end-title">Merci pour<br><em>votre temps.</em></h2>
+  <p class="end-sub">Ce questionnaire s'adresse aux personnes ayant connaissance des villages Tchaman (Ébrié) d'Abidjan. Votre participation s'arrête ici — elle reste précieuse.</p>
+  <p class="end-sig">— Alix Justin N'Gouan</p>
+</div>
+
+<!-- ══ ÉCRAN FIN SUCCÈS ══ -->
+<div class="end-screen" id="endSuccess">
+  <div class="end-ring">
+    <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M5 14l6 6 12-12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </div>
+  <h2 class="end-title">Merci pour<br><em>votre regard.</em></h2>
+  <p class="end-sub">Vos réponses contribuent à une recherche sur la mémoire des villages Tchaman (Ébrié) dans le tissu urbain d'Abidjan.</p>
+  <p class="end-sig">— Alix Justin N'Gouan</p>
+</div>
+
+<!-- ══ ADMIN BTN ══ -->
+<button id="admin-btn" onclick="openAdmin()">⬡ Résultats</button>
+
+<!-- ══ ADMIN PANEL ══ -->
+<div id="admin-panel">
+  <div class="adm-head">
+    <span class="adm-title">Tableau de bord — Résultats d'enquête</span>
+    <button class="adm-close" onclick="closeAdmin()">✕ Fermer</button>
+  </div>
+  <div class="adm-stats" id="adm-stats"></div>
+  <div class="adm-actions">
+    <button class="adm-btn" onclick="exportCSV()">⬇ Exporter CSV</button>
+    <button class="adm-btn danger" onclick="clearData()">✕ Effacer toutes les réponses</button>
+  </div>
+  <div id="adm-table-wrap"></div>
+</div>
+
+<script>
+// Google Forms remplacé par Formspree + Airtable
+
+// ══ STATE ══
+let cur=0, tot=5;
+const STORE_KEY = 'abidjan_questionnaire_v1';
+
+function getStore(){ try{ return JSON.parse(localStorage.getItem(STORE_KEY)||'[]'); }catch(e){ return []; } }
+function saveResp(r){ const d=getStore(); d.push(r); localStorage.setItem(STORE_KEY,JSON.stringify(d)); }
+
+// ══ INIT ══
+function start(){
+  document.getElementById('cover').style.display='none';
+  document.getElementById('fw').style.display='block';
+  document.getElementById('pcount').style.display='block';
+  document.getElementById('admin-btn').style.display='block';
+  buildDots(); upd(); window.scrollTo(0,0);
+}
+
+function buildDots(){
+  const d=document.getElementById('dots'); d.innerHTML='';
+  for(let i=0;i<tot;i++){
+    const s=document.createElement('span');
+    s.className='dot'+(i===0?' active':'');
+    s.id='dot'+i; d.appendChild(s);
+  }
+}
+
+function upd(){
+  document.getElementById('pbar').style.width=((cur+1)/tot*100)+'%';
+  document.getElementById('pcount').textContent=(cur+1)+' / '+tot;
+  document.getElementById('stxt').textContent=(cur+1)+' / '+tot;
+  document.getElementById('bPrev').style.visibility=cur===0?'hidden':'visible';
+  const bn=document.getElementById('bNext');
+  const isl=cur===tot-1;
+  bn.innerHTML=(isl?'Soumettre':'Suivant')+' <svg width="14" height="10" viewBox="0 0 14 10" fill="none"><path d="M1 5h12M9 1l4 4-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  for(let i=0;i<tot;i++){
+    const d=document.getElementById('dot'+i);
+    if(d) d.className='dot'+(i<cur?' done':i===cur?' active':'');
+  }
+}
+
+function nav(dir){
+  if(dir===1&&cur===tot-1){ submit(); return; }
+  document.getElementById('s'+cur).classList.remove('active');
+  cur=Math.max(0,Math.min(tot-1,cur+dir));
+  document.getElementById('s'+cur).classList.add('active');
+  upd(); window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ══ Q5 GATE ══
+function q5gate(val){
+  if(val==='non'){
+    // Enregistre réponse partielle
+    const partial = {
+      timestamp: new Date().toISOString(),
+      age:        getRadio('q1'),
+      commune:    document.getElementById('q2').value,
+      abidjanais: getYN('q3yn'),
+      q5_connait: 'Non',
+      statut:     'Hors cible — arrêt Q5'
+    };
+    saveResp(partial);
+    // Envoi partiel vers Formspree
+    if(!FORMSPREE.includes('VOTRE_FORMSPREE_ID')){
+      fetch(FORMSPREE,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(partial)}).catch(()=>{});
+    }
+    // Cache le formulaire, affiche écran fin hors-cible
+    document.getElementById('fw').style.display='none';
+    document.getElementById('navRow').style.display='none';
+    document.getElementById('endEarly').classList.add('show');
+    document.getElementById('pbar').style.width='100%';
+    window.scrollTo({top:0,behavior:'smooth'});
+  } else {
+    // Montre Q6–Q7
+    document.getElementById('q5-suite').style.display='block';
+  }
+}
+
+// ══ INTERACTIONS ══
+function radio(g,el){
+  document.querySelectorAll('#'+g+' .cb-item').forEach(i=>i.classList.remove('sel'));
+  el.classList.add('sel');
+}
+function check(g,el){ el.classList.toggle('sel'); }
+function yn(g,el){
+  document.querySelectorAll('#'+g+' .yn-btn').forEach(b=>b.classList.remove('sel'));
+  el.classList.add('sel');
+}
+function showEl(id){ document.getElementById(id).classList.add('show'); }
+function hideEl(id){ document.getElementById(id).classList.remove('show'); }
+function toggleEl(id,el){ document.getElementById(id).classList.toggle('show',el.classList.contains('sel')); }
+
+// ══ IMAGES ══
+function loadImg(n,input){
+  const f=input.files[0]; if(!f) return;
+  const r=new FileReader();
+  r.onload=e=>{
+    const slot=document.getElementById('img'+n);
+    document.getElementById('si'+n).style.display='none';
+    const img=document.createElement('img'); img.src=e.target.result;
+    const ov=document.createElement('div'); ov.className='img-ov';
+    slot.insertBefore(img,slot.firstChild);
+    slot.appendChild(ov);
+  };
+  r.readAsDataURL(f);
+}
+
+// ══ COLLECT ══
+function getChecked(g){
+  return Array.from(document.querySelectorAll('#'+g+' .cb-item.sel .cb-lbl')).map(l=>l.textContent).join(' | ');
+}
+function getYN(g){
+  const sel=document.querySelector('#'+g+' .yn-btn.sel');
+  return sel?sel.querySelector('span').textContent:'';
+}
+function getRadio(g){
+  const sel=document.querySelector('#'+g+' .cb-item.sel .cb-lbl');
+  return sel?sel.textContent:'';
+}
+function getVal(id){ const el=document.getElementById(id); return el?el.value:''; }
+
+function collectAll(){
+  return {
+    timestamp: new Date().toISOString(),
+    statut: 'Complet',
+    age: getRadio('q1'),
+    commune: getVal('q2'),
+    abidjanais: getYN('q3yn'),
+    precis: getRadio('q3s'),
+    ville: getChecked('q4'),
+    q5_connait: getYN('q5yn'),
+    q6_visite: getYN('q6yn'),
+    q6_lesquels: getVal('q6txt'),
+    q7_avis: getChecked('q7'),
+    q7_autre: getVal('q7txt'),
+    q7_positif: getVal('q7pos'),
+    q7_negatif: getVal('q7neg'),
+    q8_preserve: getYN('q8yn'),
+    q8_pourquoi_oui: getChecked('q8o'),
+    q8_pourquoi_non: getChecked('q8n'),
+    q9_avenir: getChecked('q9'),
+    q10_temoignage: getVal('q10txt'),
+  };
+}
+
+// ══ FORMSPREE ENDPOINT ══
+// Remplacer VOTRE_FORMSPREE_ID par votre ID après inscription sur formspree.io
+const FORMSPREE = 'https://formspree.io/f/mnjywrrd';
+
+// ══ SUBMIT ══
+async function submit(){
+  const resp = collectAll();
+  saveResp(resp); // sauvegarde locale en backup
+
+  // Envoi vers Formspree → Airtable
+  try {
+    const res = await fetch(FORMSPREE, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        timestamp:      resp.timestamp,
+        age:            resp.age,
+        commune:        resp.commune,
+        abidjanais:     resp.abidjanais,
+        precis:         resp.precis,
+        ville:          resp.ville,
+        q5_connait:     resp.q5_connait,
+        q6_visite:      resp.q6_visite,
+        q6_lesquels:    resp.q6_lesquels,
+        q7_avis:        resp.q7_avis,
+        q7_positif:     resp.q7_positif,
+        q7_negatif:     resp.q7_negatif,
+        q8_preserve:    resp.q8_preserve,
+        q8_pourquoi:    resp.q8_pourquoi_oui || resp.q8_pourquoi_non,
+        q9_avenir:      resp.q9_avenir,
+        q10_temoignage: resp.q10_temoignage,
+      })
+    });
+    if(!res.ok) throw new Error('Formspree error');
+  } catch(e) {
+    console.warn('Formspree indisponible — réponse sauvegardée localement.', e);
+  }
+
+  // Afficher succès
+  document.getElementById('fw').style.display='none';
+  document.getElementById('endSuccess').classList.add('show');
+  document.getElementById('pbar').style.width='100%';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ══ ADMIN ══
+function openAdmin(){
+  buildAdmin();
+  document.getElementById('admin-panel').style.display='block';
+}
+function closeAdmin(){
+  document.getElementById('admin-panel').style.display='none';
+}
+
+function buildAdmin(){
+  const data=getStore();
+  const total=data.length;
+  const complets=data.filter(r=>r.statut==='Complet').length;
+  const horsCible=data.filter(r=>r.statut&&r.statut.includes('Hors cible')).length;
+
+  // Stats
+  document.getElementById('adm-stats').innerHTML=`
+    <div class="adm-stat"><div class="adm-sv">${total}</div><div class="adm-sl">Réponses totales</div></div>
+    <div class="adm-stat"><div class="adm-sv">${complets}</div><div class="adm-sl">Questionnaires complets</div></div>
+    <div class="adm-stat"><div class="adm-sv">${horsCible}</div><div class="adm-sl">Arrêts Q5 (hors cible)</div></div>
+    <div class="adm-stat"><div class="adm-sv">${total>0?Math.round(complets/total*100):0}%</div><div class="adm-sl">Taux de complétion</div></div>
+  `;
+
+  // Table
+  const wrap=document.getElementById('adm-table-wrap');
+  if(!data.length){
+    wrap.innerHTML='<div class="adm-empty">Aucune réponse enregistrée pour l\'instant.</div>';
+    return;
+  }
+
+  const cols=['timestamp','statut','age','commune','abidjanais','q5_connait','q6_visite','q7_avis','q8_preserve','q9_avenir','q10_temoignage'];
+  const labels={'timestamp':'Date','statut':'Statut','age':'Âge','commune':'Commune','abidjanais':'Abidjanais','q5_connait':'Q5 Villages','q6_visite':'Q6 Visité','q7_avis':'Q7 Avis','q8_preserve':'Q8 Préserv.','q9_avenir':'Q9 Avenir','q10_temoignage':'Q10 Mot libre'};
+
+  let html=`<div style="overflow-x:auto"><table class="adm-table"><thead><tr>`;
+  cols.forEach(c=>html+=`<th>${labels[c]||c}</th>`);
+  html+=`</tr></thead><tbody>`;
+  data.slice().reverse().forEach(row=>{
+    html+=`<tr>`;
+    cols.forEach(c=>{
+      let v=row[c]||'—';
+      if(c==='timestamp') v=new Date(v).toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+      html+=`<td title="${String(v).replace(/"/g,'&quot;')}">${v}</td>`;
+    });
+    html+=`</tr>`;
+  });
+  html+=`</tbody></table></div>`;
+  wrap.innerHTML=html;
+}
+
+function exportCSV(){
+  const data=getStore();
+  if(!data.length){ alert('Aucune réponse à exporter.'); return; }
+
+  const cols=['timestamp','statut','age','commune','abidjanais','precis','ville','q5_connait','q6_visite','q6_lesquels','q7_avis','q7_autre','q7_positif','q7_negatif','q8_preserve','q8_pourquoi_oui','q8_pourquoi_non','q9_avenir','q10_temoignage'];
+  const esc=v=>'"'+String(v||'').replace(/"/g,'""')+'"';
+
+  let csv=cols.join(',')+'\n';
+  data.forEach(row=>{ csv+=cols.map(c=>esc(row[c]||'')).join(',')+'\n'; });
+
+  const blob=new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;
+  a.download='resultats_enquete_abidjan_'+new Date().toISOString().slice(0,10)+'.csv';
+  a.click(); URL.revokeObjectURL(url);
+}
+
+function clearData(){
+  if(confirm('Effacer définitivement toutes les réponses enregistrées ?')){
+    localStorage.removeItem(STORE_KEY);
+    buildAdmin();
+  }
+}
+</script>
+</body>
+</html>
